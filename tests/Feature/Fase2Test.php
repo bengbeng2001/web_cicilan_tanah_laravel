@@ -97,6 +97,9 @@ class Fase2Test extends TestCase
 
         $this->actingAs($admin)->get(route('admin.dashboard'))
             ->assertOk()
+            ->assertSee('Tunggakan')
+            ->assertSee('Terlambat')
+            ->assertSee('Hubungi WhatsApp')
             ->assertSee('wa.me/6281234567890', false)
             ->assertSee('Pemasukan bulan ini');
     }

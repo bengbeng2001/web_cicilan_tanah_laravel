@@ -33,32 +33,48 @@
     </div>
 </div>
 
-<h2 class="mt-8 text-lg font-bold">Daftar Tunggakan</h2>
+<h2 class="mt-8 text-lg font-bold">Tunggakan</h2>
 <div class="ui-card mt-3 overflow-x-auto">
-    <table class="ui-table">
-        <thead class="bg-slate-50">
-            <tr><th class="ui-th">Pembeli</th><th class="ui-th">Kavling</th><th class="ui-th">Jatuh tempo</th><th class="ui-th">Pokok</th><th class="ui-th">Denda</th><th class="ui-th"></th></tr>
+    <table class="ui-tunggakan">
+        <thead>
+            <tr>
+                <th>Pembeli</th>
+                <th>Kavling</th>
+                <th>Tagihan</th>
+                <th>Terlambat</th>
+                <th>Denda</th>
+                <th>Aksi</th>
+            </tr>
         </thead>
-        <tbody class="divide-y divide-line">
+        <tbody>
             @forelse ($terlambat as $tagihan)
                 @php
                     $wa = $tagihan->pemesanan->user->whatsappLink($tagihan->pesanTagihan());
+                    $hariTerlambat = (int) $tagihan->jatuh_tempo->diffInDays(today());
+                    $mingguTerlambat = intdiv($hariTerlambat, 7);
                 @endphp
                 <tr>
-                    <td class="ui-td">{{ $tagihan->pemesanan->user->name }}</td>
-                    <td class="ui-td">{{ $tagihan->pemesanan->kavling->kode }}</td>
-                    <td class="ui-td">{{ $tagihan->jatuh_tempo->format('d/m/Y') }}</td>
-                    <td class="ui-td"><x-rupiah :value="$tagihan->nominal" /></td>
-                    <td class="ui-td"><x-rupiah :value="$tagihan->denda_berjalan" /></td>
-                    <td class="ui-td flex gap-4">
-                        <a class="ui-link" href="{{ route('admin.pemesanan.show', $tagihan->pemesanan) }}">Lihat</a>
+                    <td>{{ $tagihan->pemesanan->user->name }}</td>
+                    <td>{{ $tagihan->pemesanan->kavling->kode }}</td>
+                    <td>Angsuran ke-{{ $tagihan->urutan }}</td>
+                    <td>
+                        {{ $hariTerlambat }} hari
+                        @if ($mingguTerlambat >= 1)
+                            ({{ $mingguTerlambat }} minggu)
+                        @endif
+                    </td>
+                    <td><x-rupiah :value="$tagihan->denda_berjalan" /></td>
+                    <td>
                         @if ($wa)
-                            <a class="ui-link" href="{{ $wa }}" target="_blank" rel="noopener">WhatsApp</a>
+                            <a class="inline-flex flex-col items-start rounded-md border border-[1.5px] border-line bg-brand px-2 py-1.5 text-[22px] leading-[26px] text-white"
+                               href="{{ $wa }}" target="_blank" rel="noopener">Hubungi WhatsApp</a>
+                        @else
+                            —
                         @endif
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="6" class="ui-td text-muted">Tidak ada tunggakan.</td></tr>
+                <tr><td colspan="6" class="text-muted">Tidak ada tunggakan.</td></tr>
             @endforelse
         </tbody>
     </table>

@@ -14,7 +14,7 @@
                 <span class="rounded-sm bg-brand px-2 py-1 text-[11px] font-bold uppercase tracking-wider">Admin</span>
                 <span class="text-sm font-bold">Tanah Asri Residence</span>
             </div>
-            <nav class="flex gap-1 overflow-x-auto px-3 pb-3 text-sm lg:flex-col lg:overflow-visible">
+            <nav class="flex gap-1 overflow-x-auto px-3 pb-3 text-sm lg:flex-col lg:flex-1 lg:overflow-visible">
                 <a href="{{ route('admin.dashboard') }}" class="ui-admin-nav @if (request()->routeIs('admin.dashboard')) ui-admin-nav-active @endif">Dashboard</a>
                 <a href="{{ route('admin.kavlings.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.kavlings.*')) ui-admin-nav-active @endif">Kavling</a>
                 <a href="{{ route('admin.opsi.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.opsi.*')) ui-admin-nav-active @endif">Opsi DP &amp; Tenor</a>
@@ -23,18 +23,19 @@
                 <a href="{{ route('admin.verifikasi.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.verifikasi.*')) ui-admin-nav-active @endif">Verifikasi</a>
                 <a href="{{ route('admin.laporan.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.laporan.*')) ui-admin-nav-active @endif">Laporan</a>
                 <a href="{{ route('admin.log.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.log.*')) ui-admin-nav-active @endif">Log Aktivitas</a>
-                <a href="{{ route('admin.pengguna.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.pengguna.*')) ui-admin-nav-active @endif">Pengguna</a>
                 <a href="{{ route('admin.pengaturan.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.pengaturan.*')) ui-admin-nav-active @endif">Pengaturan</a>
+                <a href="{{ route('admin.pengguna.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.pengguna.*')) ui-admin-nav-active @endif">Pengguna</a>
+
+                <form method="POST" action="{{ route('logout') }}" class="mt-auto w-full">
+                    @csrf
+                    <button type="submit" class="ui-admin-nav w-full text-left">Keluar</button>
+                </form>
             </nav>
         </aside>
 
         <div class="min-w-0 flex-1">
             <header class="flex items-center justify-between gap-4 border-b border-line bg-white px-6 py-4">
                 <p class="text-sm font-semibold">Panel Admin</p>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="ui-link text-sm">Keluar</button>
-                </form>
             </header>
 
             <main class="mx-auto w-full max-w-7xl px-6 py-10">

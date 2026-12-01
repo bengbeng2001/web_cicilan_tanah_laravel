@@ -13,8 +13,6 @@ Tujuan:
 - Admin memantau pembayaran dan tunggakan tanpa menghitung manual.
 - Kwitansi dan denda dihitung otomatis dengan aturan yang sama untuk semua pembeli.
 
-Referensi tampilan dan alur: prototype di https://claude.ai/artifact/3G9ddZPvAVNwBYRytFnfXV
-
 ## 2. Pengguna
 
 | Peran | Deskripsi | Hak utama |

@@ -50,6 +50,7 @@
             <a href="{{ route('pembeli.kavlings.index') }}" class="@if (request()->routeIs('pembeli.kavlings.*')) font-bold @endif">Denah</a>
             @auth
                 <a href="{{ route('pembeli.pemesanan.index') }}" class="@if (request()->routeIs('pembeli.pemesanan.*')) font-bold @endif">Pesanan Saya</a>
+                <a href="{{ route('pembeli.pengaturan.index') }}" class="@if (request()->routeIs('pembeli.pengaturan.*')) font-bold @endif">Pengaturan</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit">Keluar</button>

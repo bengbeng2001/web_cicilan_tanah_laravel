@@ -15,6 +15,7 @@ use App\Http\Controllers\KavlingController;
 use App\Http\Controllers\KwitansiController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\PembeliPengaturanController;
 use App\Http\Controllers\PemesananController;
 use Illuminate\Support\Facades\Route;
 
@@ -58,6 +59,9 @@ Route::middleware(['auth', 'role:pembeli'])->prefix('pembeli')->name('pembeli.')
     Route::post('/tagihan/{tagihan}/bayar', [PembayaranController::class, 'store'])->name('pembayaran.store');
     Route::get('/pembayaran/{pembayaran}/bukti', [PembayaranController::class, 'bukti'])->name('pembayaran.bukti');
     Route::get('/kwitansi/{pembayaran}', [KwitansiController::class, 'download'])->name('kwitansi.download');
+
+    Route::get('/pengaturan', [PembeliPengaturanController::class, 'index'])->name('pengaturan.index');
+    Route::put('/pengaturan', [PembeliPengaturanController::class, 'update'])->name('pengaturan.update');
 });
 
 // ================= AREA ADMIN =================

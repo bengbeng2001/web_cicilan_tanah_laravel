@@ -48,6 +48,7 @@ class AuthTest extends TestCase
 
         foreach ([
             'admin.dashboard',
+            'admin.tunggakan.index',
             'admin.kavlings.index',
             'admin.kavlings.create',
             'admin.opsi.index',

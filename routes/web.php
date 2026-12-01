@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\OpsiCicilanController;
 use App\Http\Controllers\Admin\PemesananController as AdminPemesananController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\PenggunaController;
+use App\Http\Controllers\Admin\TunggakanController;
 use App\Http\Controllers\Admin\VerifikasiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KavlingController;
@@ -71,6 +72,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('pemesanan', [AdminPemesananController::class, 'index'])->name('pemesanan.index');
     Route::get('pemesanan/{pemesanan}', [AdminPemesananController::class, 'show'])->name('pemesanan.show');
     Route::put('pemesanan/{pemesanan}/batal', [AdminPemesananController::class, 'batalkan'])->name('pemesanan.batalkan');
+
+    Route::get('tunggakan', [TunggakanController::class, 'index'])->name('tunggakan.index');
 
     Route::get('pembayaran/{pembayaran}/bukti', [PembayaranController::class, 'bukti'])->name('pembayaran.bukti');
     Route::get('kwitansi/{pembayaran}', [KwitansiController::class, 'download'])->name('kwitansi.download');

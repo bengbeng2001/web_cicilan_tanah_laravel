@@ -95,13 +95,19 @@ class Fase2Test extends TestCase
             'denda_berjalan' => 18_000,
         ]);
 
+        // Dashboard berisi kartu ringkasan; tabel tunggakan di halaman tersendiri.
         $this->actingAs($admin)->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Pemasukan bulan ini')
+            ->assertSee('Angsuran terlambat')
+            ->assertDontSee('wa.me/', false);
+
+        $this->actingAs($admin)->get(route('admin.tunggakan.index'))
             ->assertOk()
             ->assertSee('Tunggakan')
             ->assertSee('Terlambat')
             ->assertSee('Hubungi WhatsApp')
-            ->assertSee('wa.me/6281234567890', false)
-            ->assertSee('Pemasukan bulan ini');
+            ->assertSee('wa.me/6281234567890', false);
     }
 
     public function test_pembeli_melihat_penanda_tagihan_terlambat(): void

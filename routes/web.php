@@ -17,8 +17,16 @@ use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PemesananController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [KavlingController::class, 'index'])->name('kavlings.index');
-Route::get('/kavling/{kavling}', [KavlingController::class, 'show'])->name('kavlings.show');
+// Arahkan ke area sesuai peran; area auth memiliki layout sendiri.
+Route::get('/', function () {
+    if (! auth()->check()) {
+        return redirect()->route('login');
+    }
+
+    return redirect()->route(auth()->user()->isAdmin() ? 'admin.dashboard' : 'pembeli.kavlings.index');
+})->name('home');
+
+// ================= BAGIAN AUTH =================
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -34,30 +42,48 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-Route::middleware('auth')->group(function () {
+// ================= AREA PEMBELI =================
+
+Route::middleware(['auth', 'role:pembeli'])->prefix('pembeli')->name('pembeli.')->group(function () {
+    Route::get('/kavling', [KavlingController::class, 'index'])->name('kavlings.index');
+    Route::get('/kavling/{kavling}', [KavlingController::class, 'show'])->name('kavlings.show');
+
     Route::get('/pesanan', [PemesananController::class, 'index'])->name('pemesanan.index');
-    Route::post('/pesanan', [PemesananController::class, 'store'])->name('pemesanan.store')->middleware('role:pembeli');
+    Route::post('/pesanan', [PemesananController::class, 'store'])->name('pemesanan.store');
     Route::get('/pesanan/{pemesanan}', [PemesananController::class, 'show'])->name('pemesanan.show');
+
     Route::get('/tagihan/{tagihan}/bayar', [PembayaranController::class, 'create'])->name('pembayaran.create');
     Route::post('/tagihan/{tagihan}/bayar', [PembayaranController::class, 'store'])->name('pembayaran.store');
     Route::get('/pembayaran/{pembayaran}/bukti', [PembayaranController::class, 'bukti'])->name('pembayaran.bukti');
     Route::get('/kwitansi/{pembayaran}', [KwitansiController::class, 'download'])->name('kwitansi.download');
 });
 
+// ================= AREA ADMIN =================
+
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::resource('kavlings', AdminKavlingController::class)->except(['show', 'destroy']);
     Route::resource('opsi', OpsiCicilanController::class)->except(['show']);
+
     Route::get('verifikasi', [VerifikasiController::class, 'index'])->name('verifikasi.index');
     Route::put('verifikasi/{pembayaran}', [VerifikasiController::class, 'update'])->name('verifikasi.update');
+
     Route::get('pemesanan', [AdminPemesananController::class, 'index'])->name('pemesanan.index');
+    Route::get('pemesanan/{pemesanan}', [AdminPemesananController::class, 'show'])->name('pemesanan.show');
     Route::put('pemesanan/{pemesanan}/batal', [AdminPemesananController::class, 'batalkan'])->name('pemesanan.batalkan');
+
+    Route::get('pembayaran/{pembayaran}/bukti', [PembayaranController::class, 'bukti'])->name('pembayaran.bukti');
+    Route::get('kwitansi/{pembayaran}', [KwitansiController::class, 'download'])->name('kwitansi.download');
+
     Route::get('pengaturan', [PengaturanController::class, 'index'])->name('pengaturan.index');
     Route::put('pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
+
     Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');
     Route::get('laporan/csv', [LaporanController::class, 'csv'])->name('laporan.csv');
     Route::get('laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
+
     Route::get('log', [LogAktivitasController::class, 'index'])->name('log.index');
+
     Route::get('pengguna', [PenggunaController::class, 'index'])->name('pengguna.index');
     Route::put('pengguna/{user}/sandi', [PenggunaController::class, 'resetSandi'])->name('pengguna.sandi');
 });

@@ -32,7 +32,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()->intended(
-            $request->user()->isAdmin() ? route('admin.dashboard') : route('pemesanan.index')
+            $request->user()->isAdmin() ? route('admin.dashboard') : route('pembeli.pemesanan.index')
         );
     }
 
@@ -64,7 +64,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('kavlings.index')->with('status', 'Pendaftaran berhasil.');
+        return redirect()->route('pembeli.kavlings.index')->with('status', 'Pendaftaran berhasil.');
     }
 
     public function logout(Request $request): RedirectResponse

@@ -47,7 +47,7 @@ class PemesananController extends Controller
             $data['tenor_bulan'] ?? null,
         );
 
-        return redirect()->route('pemesanan.show', $pemesanan)
+        return redirect()->route('pembeli.pemesanan.show', $pemesanan)
             ->with('status', 'Pesanan berhasil dibuat. Silakan unggah bukti pembayaran.');
     }
 

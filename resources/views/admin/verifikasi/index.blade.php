@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Verifikasi Pembayaran')
 
@@ -14,7 +14,7 @@
                     <p class="mt-1 capitalize text-muted">{{ $bukti->tagihan->jenis }} {{ $bukti->tagihan->jenis === 'angsuran' ? 'ke-'.$bukti->tagihan->urutan : '' }} · diunggah {{ $bukti->tgl_upload->format('d/m/Y H:i') }}</p>
                     <p class="mt-1">Pokok <x-rupiah :value="$bukti->nominal_pokok" /> · Denda <x-rupiah :value="$bukti->denda" /> · Total <strong><x-rupiah :value="$bukti->total" /></strong></p>
                 </div>
-                <a href="{{ route('pembayaran.bukti', $bukti) }}" target="_blank" class="ui-link text-sm">Lihat bukti</a>
+                <a href="{{ route('admin.pembayaran.bukti', $bukti) }}" target="_blank" class="ui-link text-sm">Lihat bukti</a>
             </div>
 
             <div class="mt-4 flex flex-wrap items-end gap-4 border-t border-line pt-4">
@@ -38,3 +38,4 @@
     @endforelse
 </div>
 @endsection
+

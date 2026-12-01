@@ -5,7 +5,7 @@
 @section('content')
 <div class="flex items-center justify-between gap-4">
     <h1 class="ui-title">Pesanan Saya</h1>
-    <a href="{{ route('kavlings.index') }}" class="ui-link text-sm">Lihat denah</a>
+    <a href="{{ route('pembeli.kavlings.index') }}" class="ui-link text-sm">Lihat denah</a>
 </div>
 
 @if ($pemesanan->isEmpty())
@@ -23,7 +23,7 @@
                         <td class="ui-td">{{ $pesanan->kavling->kode }}</td>
                         <td class="ui-td capitalize">{{ $pesanan->metode }}</td>
                         <td class="ui-td">{{ str_replace('_', ' ', $pesanan->status) }}</td>
-                        <td class="ui-td"><a class="ui-link" href="{{ route('pemesanan.show', $pesanan) }}">Detail</a></td>
+                        <td class="ui-td"><a class="ui-link" href="{{ route('pembeli.pemesanan.show', $pesanan) }}">Detail</a></td>
                     </tr>
                 @endforeach
             </tbody>

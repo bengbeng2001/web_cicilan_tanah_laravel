@@ -112,10 +112,10 @@ class Fase3Test extends TestCase
             'status' => 'lunas',
         ]);
 
-        $this->actingAs($pembeli)->get(route('pembayaran.create', $tagihan))
-            ->assertRedirect(route('pemesanan.show', $tagihan->pemesanan_id));
+        $this->actingAs($pembeli)->get(route('pembeli.pembayaran.create', $tagihan))
+            ->assertRedirect(route('pembeli.pemesanan.show', $tagihan->pemesanan_id));
 
-        $this->actingAs($pembeli)->post(route('pembayaran.store', $tagihan), [
+        $this->actingAs($pembeli)->post(route('pembeli.pembayaran.store', $tagihan), [
             'bukti' => UploadedFile::fake()->image('bukti.jpg'),
         ])->assertRedirect();
 
@@ -133,12 +133,12 @@ class Fase3Test extends TestCase
         ]);
         $tagihan = Tagihan::factory()->for($pemesanan)->create(['status' => 'belum_bayar']);
 
-        $this->actingAs($pembeli)->get(route('pemesanan.show', $pemesanan))
+        $this->actingAs($pembeli)->get(route('pembeli.pemesanan.show', $pemesanan))
             ->assertOk()
             ->assertSee('Pesanan dibatalkan: Batas waktu pembayaran terlampaui')
-            ->assertDontSee(route('pembayaran.create', $tagihan), false);
+            ->assertDontSee(route('pembeli.pembayaran.create', $tagihan), false);
 
-        $this->actingAs($pembeli)->post(route('pembayaran.store', $tagihan), [
+        $this->actingAs($pembeli)->post(route('pembeli.pembayaran.store', $tagihan), [
             'bukti' => UploadedFile::fake()->image('bukti.jpg'),
         ])->assertRedirect();
 

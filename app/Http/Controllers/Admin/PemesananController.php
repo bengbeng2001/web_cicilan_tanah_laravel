@@ -18,6 +18,16 @@ class PemesananController extends Controller
         ]);
     }
 
+    public function show(Pemesanan $pemesanan): View
+    {
+        $pemesanan->load([
+            'kavling', 'user',
+            'tagihan' => ['pembayaran' => fn ($query) => $query->latest('id')],
+        ]);
+
+        return view('admin.pemesanan.show', compact('pemesanan'));
+    }
+
     public function batalkan(Request $request, Pemesanan $pemesanan, BatalkanPemesanan $batalkan): RedirectResponse
     {
         $data = $request->validate([

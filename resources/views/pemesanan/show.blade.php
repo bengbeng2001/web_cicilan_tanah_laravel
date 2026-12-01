@@ -3,7 +3,7 @@
 @section('title', 'Pesanan '.$pemesanan->kode)
 
 @section('content')
-<a href="{{ route('pemesanan.index') }}" class="ui-link text-sm">Kembali ke pesanan</a>
+<a href="{{ route('pembeli.pemesanan.index') }}" class="ui-link text-sm">Kembali ke pesanan</a>
 
 <h1 class="ui-title mt-4">Pesanan {{ $pemesanan->kode }}</h1>
 
@@ -70,14 +70,14 @@
                         @if ($pemesanan->status === 'dibatalkan')
                             <span class="text-muted">—</span>
                         @elseif ($tagihan->status === 'belum_bayar' || $bukti?->status === 'ditolak')
-                            <a class="ui-link" href="{{ route('pembayaran.create', $tagihan) }}">
+                            <a class="ui-link" href="{{ route('pembeli.pembayaran.create', $tagihan) }}">
                                 {{ $bukti ? 'Unggah ulang' : 'Bayar' }}
                             </a>
                             @if ($bukti?->alasan_tolak)
                                 <p class="mt-1 text-xs text-rose-700">Alasan: {{ $bukti->alasan_tolak }}</p>
                             @endif
                         @elseif ($bukti?->status === 'terverifikasi')
-                            <a class="ui-link" href="{{ route('kwitansi.download', $bukti) }}">Kwitansi</a>
+                            <a class="ui-link" href="{{ route('pembeli.kwitansi.download', $bukti) }}">Kwitansi</a>
                         @else
                             <span class="text-muted">Menunggu verifikasi</span>
                         @endif

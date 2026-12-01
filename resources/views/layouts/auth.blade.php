@@ -9,7 +9,7 @@
 <body class="min-h-screen bg-white text-ink">
     <main class="mx-auto grid min-h-screen w-full max-w-6xl items-center gap-8 px-6 py-10 lg:grid-cols-5 lg:gap-12">
         <section class="rounded-md bg-brand p-6 text-white sm:p-10 lg:col-span-3">
-            <a href="{{ route('kavlings.index') }}" class="text-sm font-bold tracking-wider uppercase text-white/70">Tanah Asri Residence</a>
+            <a href="{{ route('home') }}" class="text-sm font-bold tracking-wider uppercase text-white/70">Tanah Asri Residence</a>
             <h1 class="mt-4 text-[28px] leading-tight font-bold">Selamat Datang di Tanah Asri Residence</h1>
             <p class="mt-3 text-sm text-white/80">Hai! Silakan cek informasi berikut, ya...</p>
             <ul class="mt-6 list-inside list-disc space-y-3 text-sm text-white/80">
@@ -49,9 +49,11 @@
                 @else
                     Sudah punya akun? <a class="ui-link" href="{{ route('login') }}">Masuk</a>
                 @endif
-                · <a class="ui-link" href="{{ route('kavlings.index') }}">Lihat denah</a>
+                · <a class="ui-link" href="{{ route('home') }}">Lihat denah</a>
             </p>
         </section>
     </main>
 </body>
 </html>
+
+

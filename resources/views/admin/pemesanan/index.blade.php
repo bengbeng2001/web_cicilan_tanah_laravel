@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Daftar Pesanan')
 
@@ -23,7 +23,7 @@
                             <span class="block text-xs text-muted">{{ $pesanan->alasan_batal }}</span>
                         @endif
                     </td>
-                    <td class="ui-td"><a class="ui-link" href="{{ route('pemesanan.show', $pesanan) }}">Detail</a></td>
+                    <td class="ui-td"><a class="ui-link" href="{{ route('admin.pemesanan.show', $pesanan) }}">Detail</a></td>
                     <td class="ui-td">
                         @if (! in_array($pesanan->status, ['lunas', 'dibatalkan'], true))
                             <form method="POST" action="{{ route('admin.pemesanan.batalkan', $pesanan) }}" class="flex flex-wrap items-center gap-2">
@@ -40,3 +40,4 @@
     </table>
 </div>
 @endsection
+

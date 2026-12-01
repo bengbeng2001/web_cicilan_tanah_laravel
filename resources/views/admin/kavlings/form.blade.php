@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', $kavling->exists ? 'Ubah Kavling' : 'Tambah Kavling')
 

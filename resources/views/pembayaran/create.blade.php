@@ -3,7 +3,7 @@
 @section('title', 'Unggah Bukti Pembayaran')
 
 @section('content')
-<a href="{{ route('pemesanan.show', $tagihan->pemesanan_id) }}" class="ui-link text-sm">Kembali ke pesanan</a>
+<a href="{{ route('pembeli.pemesanan.show', $tagihan->pemesanan_id) }}" class="ui-link text-sm">Kembali ke pesanan</a>
 
 <div class="mt-6 grid gap-6 md:grid-cols-2">
     <div class="ui-card p-6">
@@ -18,7 +18,7 @@
         <p class="mt-4 rounded-md border border-line bg-slate-50 p-3 text-sm">Transfer ke: <strong>{{ $rekening }}</strong></p>
     </div>
 
-    <form method="POST" action="{{ route('pembayaran.store', $tagihan) }}" enctype="multipart/form-data"
+    <form method="POST" action="{{ route('pembeli.pembayaran.store', $tagihan) }}" enctype="multipart/form-data"
         class="ui-card p-6">
         @csrf
         <h2 class="text-lg font-bold">Unggah Bukti Transfer</h2>

@@ -111,7 +111,7 @@ class Fase2Test extends TestCase
             'jatuh_tempo' => today()->subDays(10),
         ]);
 
-        $this->actingAs($pembeli)->get(route('pemesanan.show', $pemesanan))
+        $this->actingAs($pembeli)->get(route('pembeli.pemesanan.show', $pemesanan))
             ->assertOk()
             ->assertSee('Terlambat');
     }

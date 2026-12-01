@@ -17,7 +17,7 @@
         <h2 class="mb-3 text-lg font-bold">Blok {{ $blok }}</h2>
         <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-6">
             @foreach ($kavlings as $kavling)
-                <a href="{{ route('kavlings.show', $kavling) }}"
+                <a href="{{ route('pembeli.kavlings.show', $kavling) }}"
                     class="ui-card p-4 text-sm hover:border-brand {{ $warna[$kavling->status] }}">
                     <span class="font-bold">{{ $kavling->kode }}</span>
                     <span class="mt-1 block text-muted">{{ $kavling->luas_m2 }} m²</span>

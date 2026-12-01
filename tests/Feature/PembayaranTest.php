@@ -24,7 +24,7 @@ class PembayaranTest extends TestCase
         $pembeli = User::factory()->create();
         $tagihan = Tagihan::factory()->for(Pemesanan::factory()->for($pembeli))->create();
 
-        $this->actingAs($pembeli)->post(route('pembayaran.store', $tagihan), [
+        $this->actingAs($pembeli)->post(route('pembeli.pembayaran.store', $tagihan), [
             'bukti' => UploadedFile::fake()->create('bukti.pdf', 2049, 'application/pdf'),
         ])->assertSessionHasErrors('bukti');
 
@@ -52,7 +52,7 @@ class PembayaranTest extends TestCase
             'nominal' => 9_000_000,
         ]);
 
-        $this->actingAs($pembeli)->post(route('pembayaran.store', $dp), [
+        $this->actingAs($pembeli)->post(route('pembeli.pembayaran.store', $dp), [
             'bukti' => UploadedFile::fake()->image('dp.jpg'),
         ])->assertRedirect();
         $this->actingAs($admin)->put(route('admin.verifikasi.update', Pembayaran::firstOrFail()), [
@@ -63,7 +63,7 @@ class PembayaranTest extends TestCase
         $this->assertSame('terjual', $kavling->fresh()->status);
         $this->assertSame('aktif', $pemesanan->fresh()->status);
 
-        $this->actingAs($pembeli)->post(route('pembayaran.store', $angsuran), [
+        $this->actingAs($pembeli)->post(route('pembeli.pembayaran.store', $angsuran), [
             'bukti' => UploadedFile::fake()->image('angsuran.jpg'),
         ])->assertRedirect();
         $this->actingAs($admin)->put(route('admin.verifikasi.update', Pembayaran::latest('id')->firstOrFail()), [
@@ -83,7 +83,7 @@ class PembayaranTest extends TestCase
         ]);
 
         $this->actingAs(User::factory()->create())
-            ->get(route('kwitansi.download', $pembayaran))
+            ->get(route('pembeli.kwitansi.download', $pembayaran))
             ->assertStatus(403);
     }
 
@@ -98,7 +98,7 @@ class PembayaranTest extends TestCase
         ]);
 
         $response = $this->actingAs($pemesanan->user)
-            ->get(route('kwitansi.download', $pembayaran));
+            ->get(route('pembeli.kwitansi.download', $pembayaran));
 
         $response->assertOk();
         $this->assertStringContainsString('pdf', (string) $response->headers->get('Content-Type'));
@@ -115,7 +115,7 @@ class PembayaranTest extends TestCase
             'alasan_tolak' => 'Bukti buram',
         ]);
 
-        $this->actingAs($pembeli)->post(route('pembayaran.store', $tagihan), [
+        $this->actingAs($pembeli)->post(route('pembeli.pembayaran.store', $tagihan), [
             'bukti' => UploadedFile::fake()->image('ulang.jpg'),
         ])->assertRedirect();
 

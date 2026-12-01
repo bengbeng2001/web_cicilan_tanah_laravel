@@ -25,7 +25,7 @@ class PemesananTest extends TestCase
         ]);
         OpsiCicilan::factory()->create(['dp_persen' => 20, 'tenor_bulan' => 12]);
 
-        $this->actingAs($pembeli)->post(route('pemesanan.store'), [
+        $this->actingAs($pembeli)->post(route('pembeli.pemesanan.store'), [
             'kavling_id' => $kavling->id,
             'metode' => 'cicil',
             'dp_persen' => 20,
@@ -48,12 +48,12 @@ class PemesananTest extends TestCase
         $pertama = User::factory()->create();
         $kedua = User::factory()->create();
 
-        $this->actingAs($pertama)->post(route('pemesanan.store'), [
+        $this->actingAs($pertama)->post(route('pembeli.pemesanan.store'), [
             'kavling_id' => $kavling->id,
             'metode' => 'cash',
         ])->assertRedirect();
 
-        $this->actingAs($kedua)->post(route('pemesanan.store'), [
+        $this->actingAs($kedua)->post(route('pembeli.pemesanan.store'), [
             'kavling_id' => $kavling->id,
             'metode' => 'cash',
         ])->assertSessionHasErrors('kavling_id');
@@ -67,7 +67,7 @@ class PemesananTest extends TestCase
         $pemesanan = Pemesanan::factory()->create();
 
         $this->actingAs(User::factory()->create())
-            ->get(route('pemesanan.show', $pemesanan))
+            ->get(route('pembeli.pemesanan.show', $pemesanan))
             ->assertStatus(403);
     }
 
@@ -75,7 +75,7 @@ class PemesananTest extends TestCase
     {
         $kavling = Kavling::factory()->create();
 
-        $this->post(route('pemesanan.store'), [
+        $this->post(route('pembeli.pemesanan.store'), [
             'kavling_id' => $kavling->id,
             'metode' => 'cash',
         ])->assertRedirect(route('login'));

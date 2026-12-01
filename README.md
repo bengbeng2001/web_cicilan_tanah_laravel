@@ -137,6 +137,17 @@ $env:DB_CONNECTION='mysql'; $env:DB_DATABASE='web_cicilan_tanah_uji'
 php artisan test
 ```
 
+## Struktur layout & rute
+
+Satu layout utama `resources/views/layouts/app.blade.php` (navigasi otomatis menyesuaikan peran); halaman auth memakai `layouts/auth` terpisah. Tidak ada halaman publik di luar bagian auth; `/` mengarahkan tamu ke login.
+
+Hanya dua area rute:
+
+- `admin.*` di `/admin/*` — wajib role `admin`.
+- `pembeli.*` di `/pembeli/*` — wajib role `pembeli`.
+
+`EnsureRole` memblokir silang: admin tidak bisa mengakses area pembeli dan sebaliknya.
+
 ## Catatan
 
 - Bukti pembayaran disimpan di `storage/app/private/bukti`; izinkan penulisan direktori `storage/` dan `bootstrap/cache/`.

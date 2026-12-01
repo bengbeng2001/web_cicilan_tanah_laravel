@@ -22,12 +22,12 @@ class PembayaranController extends Controller
         Gate::authorize('view', $tagihan->pemesanan);
 
         if (! $this->dapatDibayar($tagihan)) {
-            return redirect()->route('pemesanan.show', $tagihan->pemesanan_id)
+            return redirect()->route('pembeli.pemesanan.show', $tagihan->pemesanan_id)
                 ->with('status', 'Tagihan ini sudah tidak dapat dibayar.');
         }
 
         if ($tagihan->pembayaran()->where('status', 'menunggu')->exists()) {
-            return redirect()->route('pemesanan.show', $tagihan->pemesanan_id)
+            return redirect()->route('pembeli.pemesanan.show', $tagihan->pemesanan_id)
                 ->with('status', 'Bukti masih menunggu verifikasi.');
         }
 
@@ -50,12 +50,12 @@ class PembayaranController extends Controller
         ]);
 
         if (! $this->dapatDibayar($tagihan)) {
-            return redirect()->route('pemesanan.show', $tagihan->pemesanan_id)
+            return redirect()->route('pembeli.pemesanan.show', $tagihan->pemesanan_id)
                 ->with('status', 'Tagihan ini sudah tidak dapat dibayar.');
         }
 
         if ($tagihan->pembayaran()->where('status', 'menunggu')->exists()) {
-            return redirect()->route('pemesanan.show', $tagihan->pemesanan_id)
+            return redirect()->route('pembeli.pemesanan.show', $tagihan->pemesanan_id)
                 ->with('status', 'Bukti masih menunggu verifikasi.');
         }
 
@@ -73,7 +73,7 @@ class PembayaranController extends Controller
 
         $tagihan->update(['status' => 'menunggu_verifikasi']);
 
-        return redirect()->route('pemesanan.show', $tagihan->pemesanan_id)
+        return redirect()->route('pembeli.pemesanan.show', $tagihan->pemesanan_id)
             ->with('status', 'Bukti berhasil diunggah dan menunggu verifikasi.');
     }
 

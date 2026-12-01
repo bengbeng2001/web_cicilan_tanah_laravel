@@ -34,7 +34,8 @@ class AuthTest extends TestCase
 
     public function test_halaman_aplikasi_memakai_navigasi_template(): void
     {
-        $this->get(route('kavlings.index'))
+        $this->actingAs(User::factory()->create(['role' => 'pembeli']))
+            ->get(route('pembeli.kavlings.index'))
             ->assertOk()
             ->assertSee('Tanah Asri Residence')
             ->assertSee('bg-brand')
@@ -77,11 +78,25 @@ class AuthTest extends TestCase
     {
         $pembeli = User::factory()->create(['role' => 'pembeli']);
 
-        $this->actingAs($pembeli)->get(route('pemesanan.index'))
+        $this->actingAs($pembeli)->get(route('pembeli.pemesanan.index'))
             ->assertOk()
             ->assertSee('Pesanan Saya')
             ->assertDontSee('ui-admin-nav')
             ->assertDontSee('Panel Admin');
+    }
+
+    public function test_admin_tidak_dapat_mengakses_area_pembeli(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)->get(route('pembeli.kavlings.index'))->assertStatus(403);
+    }
+
+    public function test_pembeli_tidak_dapat_mengakses_area_admin(): void
+    {
+        $pembeli = User::factory()->create(['role' => 'pembeli']);
+
+        $this->actingAs($pembeli)->get(route('admin.dashboard'))->assertStatus(403);
     }
 
     public function test_pendaftaran_tanpa_konfirmasi_kata_sandi_berhasil(): void
@@ -91,7 +106,7 @@ class AuthTest extends TestCase
             'email' => 'budi@example.test',
             'no_hp' => '081234567890',
             'password' => 'password123',
-        ])->assertRedirect(route('kavlings.index'));
+        ])->assertRedirect(route('pembeli.kavlings.index'));
 
         $this->assertDatabaseHas('users', [
             'name' => 'Budi Santoso',

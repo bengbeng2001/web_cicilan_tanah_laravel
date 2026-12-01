@@ -3,7 +3,7 @@
 @section('title', 'Kavling '.$kavling->kode)
 
 @section('content')
-<a href="{{ route('kavlings.index') }}" class="ui-link text-sm">Kembali ke denah</a>
+<a href="{{ route('pembeli.kavlings.index') }}" class="ui-link text-sm">Kembali ke denah</a>
 
 <div class="mt-6 grid gap-6 md:grid-cols-2">
     <div class="ui-card p-6">
@@ -25,7 +25,7 @@
             <div class="ui-card p-6">
                 <h2 class="text-lg font-bold">Pilih Cara Bayar</h2>
 
-                <form method="POST" action="{{ route('pemesanan.store') }}" class="mt-4">
+                <form method="POST" action="{{ route('pembeli.pemesanan.store') }}" class="mt-4">
                     @csrf
                     <input type="hidden" name="kavling_id" value="{{ $kavling->id }}">
                     <input type="hidden" name="metode" value="cash">
@@ -33,7 +33,7 @@
                 </form>
 
                 @if ($opsi->isNotEmpty())
-                    <form method="GET" action="{{ route('kavlings.show', $kavling) }}" class="mt-6 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
+                    <form method="GET" action="{{ route('pembeli.kavlings.show', $kavling) }}" class="mt-6 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
                         <label class="ui-label">
                             <span>DP</span>
                             <select name="dp_persen" class="ui-input">
@@ -61,7 +61,7 @@
                             <div class="flex justify-between"><span>Jumlah tagihan</span><span>{{ $simulasi['tenor'] + 1 }}</span></div>
                         </div>
 
-                        <form method="POST" action="{{ route('pemesanan.store') }}" class="mt-4">
+                        <form method="POST" action="{{ route('pembeli.pemesanan.store') }}" class="mt-4">
                             @csrf
                             <input type="hidden" name="kavling_id" value="{{ $kavling->id }}">
                             <input type="hidden" name="metode" value="cicil">

@@ -52,6 +52,7 @@ Route::middleware(['auth', 'role:pembeli'])->prefix('pembeli')->name('pembeli.')
     Route::get('/pesanan', [PemesananController::class, 'index'])->name('pemesanan.index');
     Route::post('/pesanan', [PemesananController::class, 'store'])->name('pemesanan.store');
     Route::get('/pesanan/{pemesanan}', [PemesananController::class, 'show'])->name('pemesanan.show');
+    Route::put('/pesanan/{pemesanan}/batal', [PemesananController::class, 'batalkan'])->name('pemesanan.batalkan');
 
     Route::get('/tagihan/{tagihan}/bayar', [PembayaranController::class, 'create'])->name('pembayaran.create');
     Route::post('/tagihan/{tagihan}/bayar', [PembayaranController::class, 'store'])->name('pembayaran.store');

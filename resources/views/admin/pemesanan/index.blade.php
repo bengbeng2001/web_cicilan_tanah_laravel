@@ -25,7 +25,7 @@
                     </td>
                     <td class="ui-td"><a class="ui-link" href="{{ route('admin.pemesanan.show', $pesanan) }}">Detail</a></td>
                     <td class="ui-td">
-                        @if (! in_array($pesanan->status, ['lunas', 'dibatalkan'], true))
+                        @if ($pesanan->dapatDibatalkan())
                             <form method="POST" action="{{ route('admin.pemesanan.batalkan', $pesanan) }}" class="flex flex-wrap items-center gap-2">
                                 @csrf
                                 @method('PUT')

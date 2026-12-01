@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\BatalkanPemesanan;
 use App\Actions\CreatePemesanan;
 use App\Models\Kavling;
 use App\Models\OpsiCicilan;
@@ -60,6 +61,21 @@ class PemesananController extends Controller
         ]]);
 
         return view('pemesanan.show', compact('pemesanan'));
+    }
+
+    public function batalkan(Request $request, Pemesanan $pemesanan, BatalkanPemesanan $batalkan): RedirectResponse
+    {
+        // Pembeli hanya bisa membatalkan pesanannya sendiri.
+        abort_unless($pemesanan->user_id === $request->user()->id, 403);
+
+        $data = $request->validate([
+            'alasan' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $batalkan->handle($pemesanan, $request->user(), $data['alasan'] ?? 'Dibatalkan oleh pembeli');
+
+        return redirect()->route('pembeli.pemesanan.show', $pemesanan)
+            ->with('status', 'Pesanan dibatalkan.');
     }
 
     /**

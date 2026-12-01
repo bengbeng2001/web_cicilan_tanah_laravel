@@ -41,6 +41,18 @@ class Pemesanan extends Model
         return $this->belongsTo(Kavling::class);
     }
 
+    // Belum ada bukti bayar menunggu/terverifikasi dan belum lunas/dibatalkan.
+    public function dapatDibatalkan(): bool
+    {
+        if (in_array($this->status, ['lunas', 'dibatalkan'], true)) {
+            return false;
+        }
+
+        return ! $this->tagihan()
+            ->whereHas('pembayaran', fn ($query) => $query->whereIn('status', ['menunggu', 'terverifikasi']))
+            ->exists();
+    }
+
     public function tagihan(): HasMany
     {
         return $this->hasMany(Tagihan::class);

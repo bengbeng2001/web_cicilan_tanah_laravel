@@ -32,6 +32,21 @@
     </div>
 @endif
 
+@if ($pemesanan->dapatDibatalkan())
+    <div class="ui-card mt-4 p-4 text-sm">
+        <h2 class="font-bold">Batalkan pesanan</h2>
+        <p class="mt-1 text-muted">Belum ada pembayaran terverifikasi. Pembatalan akan melepas kavling kembali ke tersedia.</p>
+        <form method="POST" action="{{ route('pembeli.pemesanan.batalkan', $pemesanan) }}" class="mt-3 flex flex-wrap items-end gap-2">
+            @csrf
+            @method('PUT')
+            <label class="ui-label w-64"><span>Alasan (opsional)</span>
+                <input type="text" name="alasan" class="ui-input">
+            </label>
+            <button type="submit" class="ui-btn-outline border-rose-300 text-rose-700">Batalkan pesanan</button>
+        </form>
+    </div>
+@endif
+
 <h2 class="mt-8 text-lg font-bold">Jadwal Tagihan</h2>
 <div class="ui-card mt-3 overflow-x-auto">
     <table class="ui-table">

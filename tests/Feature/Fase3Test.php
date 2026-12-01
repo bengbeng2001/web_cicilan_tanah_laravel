@@ -144,4 +144,45 @@ class Fase3Test extends TestCase
 
         $this->assertSame(0, Pembayaran::count());
     }
+
+    public function test_pembeli_dapat_membatalkan_pesanannya_sendiri_belum_bayar(): void
+    {
+        $pembeli = User::factory()->create();
+        $kavling = Kavling::factory()->create(['status' => 'dipesan']);
+        $pemesanan = Pemesanan::factory()->for($pembeli)->for($kavling)->create(['status' => 'menunggu_pembayaran']);
+        Tagihan::factory()->for($pemesanan)->create(['status' => 'belum_bayar']);
+
+        $this->actingAs($pembeli)->put(route('pembeli.pemesanan.batalkan', $pemesanan), [
+            'alasan' => 'Berubah pikiran',
+        ])->assertRedirect(route('pembeli.pemesanan.show', $pemesanan));
+
+        $this->assertSame('dibatalkan', $pemesanan->fresh()->status);
+        $this->assertSame('Berubah pikiran', $pemesanan->fresh()->alasan_batal);
+        $this->assertSame('tersedia', $kavling->fresh()->status);
+    }
+
+    public function test_pembeli_tidak_dapat_membatalkan_pesanan_pembeli_lain(): void
+    {
+        $pemesanan = Pemesanan::factory()->create(['status' => 'menunggu_pembayaran']);
+        Tagihan::factory()->for($pemesanan)->create(['status' => 'belum_bayar']);
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('pembeli.pemesanan.batalkan', $pemesanan), [])
+            ->assertStatus(403);
+
+        $this->assertSame('menunggu_pembayaran', $pemesanan->fresh()->status);
+    }
+
+    public function test_pembeli_tidak_dapat_membatalkan_pesanan_yang_sudah_dibayar(): void
+    {
+        $pembeli = User::factory()->create();
+        $pemesanan = Pemesanan::factory()->for($pembeli)->create(['status' => 'menunggu_pembayaran']);
+        $tagihan = Tagihan::factory()->for($pemesanan)->create(['status' => 'menunggu_verifikasi']);
+        Pembayaran::factory()->for($tagihan)->create(['status' => 'menunggu']);
+
+        $this->actingAs($pembeli)->put(route('pembeli.pemesanan.batalkan', $pemesanan), [])
+            ->assertSessionHasErrors('status');
+
+        $this->assertSame('menunggu_pembayaran', $pemesanan->fresh()->status);
+    }
 }

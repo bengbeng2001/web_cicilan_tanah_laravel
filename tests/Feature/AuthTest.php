@@ -1,0 +1,67 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Tests\TestCase;
+
+class AuthTest extends TestCase
+{
+    use LazilyRefreshDatabase;
+
+    public function test_halaman_daftar_menggunakan_template(): void
+    {
+        $this->get(route('register'))
+            ->assertOk()
+            ->assertSee('Tanah Asri Residence')
+            ->assertSee('Daftar Akun')
+            ->assertSee('Budi Santoso')
+            ->assertSee('nama@email.com')
+            ->assertSee('0812 3456 7890')
+            ->assertSee('********');
+    }
+
+    public function test_halaman_aplikasi_memakai_navigasi_template(): void
+    {
+        $this->get(route('kavlings.index'))
+            ->assertOk()
+            ->assertSee('Tanah Asri Residence')
+            ->assertSee('bg-brand')
+            ->assertSee('Denah Kavling');
+    }
+
+    public function test_semua_halaman_admin_render(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        foreach ([
+            'admin.dashboard',
+            'admin.kavlings.index',
+            'admin.kavlings.create',
+            'admin.opsi.index',
+            'admin.opsi.create',
+            'admin.pemesanan.index',
+            'admin.verifikasi.index',
+            'admin.pengaturan.index',
+        ] as $route) {
+            $this->actingAs($admin)->get(route($route))->assertOk();
+        }
+    }
+
+    public function test_pendaftaran_tanpa_konfirmasi_kata_sandi_berhasil(): void
+    {
+        $this->post(route('register'), [
+            'name' => 'Budi Santoso',
+            'email' => 'budi@example.test',
+            'no_hp' => '081234567890',
+            'password' => 'password123',
+        ])->assertRedirect(route('kavlings.index'));
+
+        $this->assertDatabaseHas('users', [
+            'name' => 'Budi Santoso',
+            'email' => 'budi@example.test',
+            'role' => 'pembeli',
+        ]);
+    }
+}

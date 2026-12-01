@@ -48,7 +48,7 @@
     <header class="flex h-20 w-full items-center gap-6 bg-brand px-6 sm:px-16">
         <a href="{{ route('pembeli.kavlings.index') }}" class="flex-1 text-[20px] leading-[29px] font-bold text-white sm:text-[24px]">Tanah Asri Residence</a>
         <nav class="flex flex-wrap items-center gap-4 text-[15px] text-white sm:text-base">
-            <a href="{{ route('pembeli.kavlings.index') }}" class="@if (request()->routeIs('pembeli.kavlings.*')) font-bold @endif">Denah</a>
+            <a href="{{ route('pembeli.kavlings.index') }}" class="@if (request()->routeIs('pembeli.kavlings.*')) font-bold @endif">Denah Kavling</a>
             @auth
                 <a href="{{ route('pembeli.pemesanan.index') }}" class="@if (request()->routeIs('pembeli.pemesanan.*')) font-bold @endif">Pesanan Saya</a>
                 <a href="{{ route('pembeli.pengaturan.index') }}" class="@if (request()->routeIs('pembeli.pengaturan.*')) font-bold @endif">Pengaturan</a>

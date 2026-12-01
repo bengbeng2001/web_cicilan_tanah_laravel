@@ -63,23 +63,6 @@
         @apply px-4 py-3;
     }
 
-    .ui-tunggakan {
-        @apply w-full border-collapse text-center text-[22px] leading-[26px] text-ink;
-    }
-
-    .ui-tunggakan th,
-    .ui-tunggakan td {
-        @apply border border-[1.5px] border-line;
-    }
-
-    .ui-tunggakan th {
-        @apply bg-[#E0EDF5] px-4 py-3 font-bold;
-    }
-
-    .ui-tunggakan td {
-        @apply bg-white px-4 py-3;
-    }
-
     .ui-admin-nav {
         @apply shrink-0 rounded-md px-3 py-2 text-white/80 hover:bg-white/10 hover:text-white lg:block;
     }

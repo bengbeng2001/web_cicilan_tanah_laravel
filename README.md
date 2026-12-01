@@ -121,7 +121,7 @@ Tanpa SMTP, admin tetap bisa mengganti kata sandi pembeli lewat menu **Pengguna*
 
 ## Pembatalan pesanan
 
-Menu **Pesanan** punya kolom **Batalkan**: admin mengisi alasan, pesanan berstatus `dibatalkan`, kavling kembali `tersedia`, dan aksi tercatat di log. Pesanan yang sudah punya pembayaran terverifikasi tidak dapat dibatalkan lewat menu ini karena belum ada alur refund; selesaikan refund secara manual lebih dulu.
+Menu **Pesanan** punya kolom **Batalkan**: admin mengisi alasan, pesanan berstatus `dibatalkan`, kavling kembali `tersedia`, dan aksi tercatat di log. Pesanan yang masih punya bukti bayar `menunggu` atau `terverifikasi` tidak dapat dibatalkan lewat menu ini karena belum ada alur refund; selesaikan pembayaran/refund secara manual lebih dulu.
 
 ## Pengujian dan formatting
 

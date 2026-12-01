@@ -25,10 +25,10 @@ class BatalkanPemesanan
 
             // Tanpa alur refund, membatalkan pesanan berbayar akan menghilangkan catatan uang pembeli.
             if (Pembayaran::whereIn('tagihan_id', $terkunci->tagihan()->select('id'))
-                ->where('status', 'terverifikasi')
+                ->whereIn('status', ['menunggu', 'terverifikasi'])
                 ->exists()) {
                 throw ValidationException::withMessages([
-                    'status' => 'Pesanan sudah memiliki pembayaran terverifikasi. Selesaikan refund secara manual terlebih dahulu.',
+                    'status' => 'Pesanan masih punya bukti bayar yang menunggu atau sudah terverifikasi. Selesaikan pembayaran/refund secara manual terlebih dahulu.',
                 ]);
             }
 

@@ -61,6 +61,20 @@ class Fase3Test extends TestCase
         $this->assertSame('aktif', $pemesanan->fresh()->status);
     }
 
+    public function test_pesanan_dengan_bukti_menunggu_tidak_dapat_dibatalkan(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $pemesanan = Pemesanan::factory()->create(['status' => 'aktif']);
+        $tagihan = Tagihan::factory()->for($pemesanan)->create(['status' => 'menunggu_verifikasi']);
+        Pembayaran::factory()->for($tagihan)->create(['status' => 'menunggu']);
+
+        $this->actingAs($admin)->put(route('admin.pemesanan.batalkan', $pemesanan), [
+            'alasan' => 'Pembeli mengundurkan diri',
+        ])->assertSessionHasErrors('status');
+
+        $this->assertSame('aktif', $pemesanan->fresh()->status);
+    }
+
     public function test_admin_dapat_mereset_kata_sandi_pengguna_tanpa_email(): void
     {
         $admin = User::factory()->admin()->create();

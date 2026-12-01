@@ -45,7 +45,9 @@ class KavlingController extends Controller
             ? (int) $request->query('tenor_bulan')
             : ($tenorOptions[0] ?? 0);
 
-        $simulasi = $request->has('dp_persen') && $dpPersen > 0 && $tenorBulan > 0
+        $metode = $request->query('metode') === 'cash' ? 'cash' : 'cicil';
+
+        $simulasi = $metode === 'cicil' && $request->has('dp_persen') && $dpPersen > 0 && $tenorBulan > 0
             ? $this->cicilan->simulasi($kavling->harga, $dpPersen, $tenorBulan)
             : null;
 
@@ -54,6 +56,6 @@ class KavlingController extends Controller
             ? $this->cicilan->jadwal(today(), $tenorBulan)
             : [];
 
-        return view('kavlings.show', compact('kavling', 'opsi', 'dpPersen', 'tenorBulan', 'simulasi', 'jadwal'));
+        return view('kavlings.show', compact('kavling', 'opsi', 'dpPersen', 'tenorBulan', 'simulasi', 'jadwal', 'metode'));
     }
 }

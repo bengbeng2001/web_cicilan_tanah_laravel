@@ -13,5 +13,6 @@
         <input type="password" name="password" placeholder="********" autocomplete="current-password" required class="ui-input">
     </label>
     <button type="submit" class="ui-btn w-full">Masuk</button>
+    <p class="text-right text-sm"><a class="ui-link" href="{{ route('password.request') }}">Lupa kata sandi?</a></p>
 </form>
 @endsection

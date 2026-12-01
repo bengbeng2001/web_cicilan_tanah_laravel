@@ -19,6 +19,8 @@
                 <a href="{{ route('admin.opsi.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.opsi.*')) ui-admin-nav-active @endif">Opsi DP &amp; Tenor</a>
                 <a href="{{ route('admin.pemesanan.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.pemesanan.*')) ui-admin-nav-active @endif">Pesanan</a>
                 <a href="{{ route('admin.verifikasi.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.verifikasi.*')) ui-admin-nav-active @endif">Verifikasi</a>
+                <a href="{{ route('admin.laporan.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.laporan.*')) ui-admin-nav-active @endif">Laporan</a>
+                <a href="{{ route('admin.log.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.log.*')) ui-admin-nav-active @endif">Log Aktivitas</a>
                 <a href="{{ route('admin.pengaturan.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.pengaturan.*')) ui-admin-nav-active @endif">Pengaturan</a>
             </nav>
         </aside>

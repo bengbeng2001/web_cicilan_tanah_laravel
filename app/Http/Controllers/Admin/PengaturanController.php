@@ -25,7 +25,6 @@ class PengaturanController extends Controller
             'denda_maks_persen' => ['required', 'numeric', 'min:0', 'max:100'],
             'masa_tenggang_hari' => ['required', 'integer', 'min:0'],
             'rekening' => ['required', 'string', 'max:255'],
-            // shortcut: batas waktu bayar belum dipakai, otomatisasi pembatalan masuk Fase 2.
             'batas_bayar_pesanan_hari' => ['required', 'integer', 'min:0'],
         ]);
 

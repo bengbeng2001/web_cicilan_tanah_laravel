@@ -1,6 +1,6 @@
 # Sistem Pembayaran Cicilan Tanah
 
-Aplikasi Laravel Fase 1 untuk penjualan tanah tunai/cicil: denah kavling, simulasi DP & tenor, pemesanan dengan harga terkunci, unggah dan verifikasi bukti bayar, denda keterlambatan, kwitansi PDF, serta dashboard admin.
+Aplikasi Laravel Fase 1 dan 2 untuk penjualan tanah tunai/cicil: denah kavling, simulasi DP & tenor, pemesanan dengan harga terkunci, unggah dan verifikasi bukti bayar, denda keterlambatan, kwitansi PDF, dashboard dan laporan admin, log aktivitas, tautan WhatsApp, serta reset kata sandi lewat email.
 
 ## Kebutuhan
 
@@ -81,9 +81,14 @@ Jika hanya membuka hasil build (`npm run build`), cukup `php artisan serve`.
 
 Aturan denda: 0,1% per minggu dari pokok, maksimal 5%, tanpa masa tenggang. Denda dihitung saat unggah bukti dan dikunci setelah itu.
 
-## Denda otomatis
+## Tugas terjadwal
 
-Scheduler `app:update-tagihan-terlambat` berjalan tiap 01:00 Asia/Jakarta. Agar benar-benar berjalan, daftarkan cron pada server:
+Scheduler menjalankan dua perintah tiap dini hari (Asia/Jakarta):
+
+- `app:update-tagihan-terlambat` (01:00) memperbarui denda angsuran yang lewat jatuh tempo.
+- `app:batalkan-pesanan-kedaluwarsa` (01:10) membatalkan pesanan yang belum dibayar melewati `batas_bayar_pesanan_hari` (default 3 hari) dan mengembalikan kavling ke status tersedia.
+
+Agar benar-benar berjalan, daftarkan cron pada server:
 
 ```cron
 * * * * * cd /path/ke/proyek && php artisan schedule:run >> /dev/null 2>&1
@@ -93,7 +98,24 @@ Cek jadwal dengan `php artisan schedule:list`. Untuk menjalankan sekali secara m
 
 ```bash
 php artisan app:update-tagihan-terlambat
+php artisan app:batalkan-pesanan-kedaluwarsa
 ```
+
+## Laporan dan ekspor
+
+Menu **Laporan** menampilkan total pokok, total denda, total pemasukan, rekap per pembeli, dan rincian pembayaran terverifikasi pada rentang tanggal yang dipilih. Tersedia ekspor **CSV** (bisa dibuka di Excel) dan **PDF**.
+
+## Log aktivitas
+
+Menu **Log Aktivitas** mencatat aksi admin yang menyangkut uang, harga, pesanan, dan pengaturan: verifikasi/penolakan pembayaran, ubah harga kavling, ubah pengaturan, dan pembatalan pesanan otomatis.
+
+## Tautan WhatsApp
+
+Daftar tunggakan di dashboard admin punya tautan `wa.me` berisi pesan tagihan yang siap dikirim ke nomor pembeli. Pembeli juga melihat penanda **Terlambat** atau **Segera jatuh tempo** pada jadwal tagihannya.
+
+## Reset kata sandi
+
+Halaman **Masuk** menyediakan tautan "Lupa kata sandi?". Tautan reset dikirim lewat email sesuai konfigurasi `MAIL_*`. Secara default `.env.example` memakai `MAIL_MAILER=log`, jadi tautan hanya tercatat di `storage/logs/laravel.log`. Untuk pengiriman nyata, isi kredensial SMTP.
 
 ## Pengujian dan formatting
 
@@ -108,4 +130,4 @@ Tes memakai SQLite `:memory:` dari `phpunit.xml`, jadi tidak mengubah database M
 
 - Bukti pembayaran disimpan di `storage/app/private/bukti`; izinkan penulisan direktori `storage/` dan `bootstrap/cache/`.
 - Rahasiakan `.env` dan ganti password akun demo sebelum dipakai di lingkungan publik.
-- Fase 2 (belum termasuk): laporan/ekspor, reset password, notifikasi WhatsApp, log lengkap, dan pembatalan otomatis pesanan.
+- Fase 3: pengujian dengan data nyata, perbaikan, dan serah terima. Belum termasuk: pembayaran sebagian, payment gateway, dan notifikasi otomatis selain tautan `wa.me` manual.

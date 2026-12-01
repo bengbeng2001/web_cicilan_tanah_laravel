@@ -36,4 +36,13 @@ class Tagihan extends Model
     {
         return $this->hasMany(Pembayaran::class);
     }
+
+    public function pesanTagihan(): string
+    {
+        $pemesanan = $this->pemesanan;
+        $jatuhTempo = $this->jatuh_tempo->format('d/m/Y');
+        $total = number_format($this->nominal + $this->denda_berjalan, 0, ',', '.');
+
+        return "Halo {$pemesanan->user->name}, tagihan {$pemesanan->kavling->kode} jatuh tempo {$jatuhTempo} sebesar Rp {$total}. Mohon segera dibayar. Terima kasih.";
+    }
 }

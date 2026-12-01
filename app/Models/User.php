@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,11 +15,28 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use CanResetPassword, HasFactory, Notifiable;
 
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
+    }
+
+    public function whatsappLink(string $pesan): ?string
+    {
+        $nomor = preg_replace('/\D/', '', (string) $this->no_hp);
+
+        if ($nomor === '') {
+            return null;
+        }
+
+        if (str_starts_with($nomor, '0')) {
+            $nomor = '62'.substr($nomor, 1);
+        } elseif (str_starts_with($nomor, '8')) {
+            $nomor = '62'.$nomor;
+        }
+
+        return 'https://wa.me/'.$nomor.'?text='.urlencode($pesan);
     }
 
     /**

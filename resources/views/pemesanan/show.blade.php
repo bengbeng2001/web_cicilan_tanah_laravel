@@ -45,10 +45,19 @@
                     <td class="ui-td"><x-rupiah :value="$tagihan->nominal" /></td>
                     <td class="ui-td"><x-rupiah :value="$bukti?->denda ?? $tagihan->denda_berjalan" /></td>
                     <td class="ui-td">
+                        @php
+                            $terlambat = $tagihan->status === 'belum_bayar' && $tagihan->jatuh_tempo->lt(today());
+                            $segera = $tagihan->status === 'belum_bayar' && ! $terlambat && $tagihan->jatuh_tempo->lte(today()->addDays(7));
+                        @endphp
                         @if ($bukti?->status === 'ditolak')
                             <span class="text-rose-700">ditolak</span>
                         @else
                             {{ str_replace('_', ' ', $tagihan->status) }}
+                        @endif
+                        @if ($terlambat)
+                            <span class="ml-1 rounded-sm bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-700">Terlambat</span>
+                        @elseif ($segera)
+                            <span class="ml-1 rounded-sm bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">Segera jatuh tempo</span>
                         @endif
                     </td>
                     <td class="ui-td">

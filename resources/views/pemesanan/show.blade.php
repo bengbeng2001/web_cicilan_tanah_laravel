@@ -26,6 +26,12 @@
     @endif
 </div>
 
+@if ($pemesanan->status === 'dibatalkan')
+    <div class="ui-card mt-4 border-rose-300 bg-rose-50 p-4 text-sm text-rose-800">
+        Pesanan dibatalkan: {{ $pemesanan->alasan_batal ?? 'tanpa alasan' }}
+    </div>
+@endif
+
 <h2 class="mt-8 text-lg font-bold">Jadwal Tagihan</h2>
 <div class="ui-card mt-3 overflow-x-auto">
     <table class="ui-table">
@@ -61,7 +67,9 @@
                         @endif
                     </td>
                     <td class="ui-td">
-                        @if ($tagihan->status === 'belum_bayar' || $bukti?->status === 'ditolak')
+                        @if ($pemesanan->status === 'dibatalkan')
+                            <span class="text-muted">—</span>
+                        @elseif ($tagihan->status === 'belum_bayar' || $bukti?->status === 'ditolak')
                             <a class="ui-link" href="{{ route('pembayaran.create', $tagihan) }}">
                                 {{ $bukti ? 'Unggah ulang' : 'Bayar' }}
                             </a>

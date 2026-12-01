@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Actions\BatalkanPemesanan;
 use App\Http\Controllers\Controller;
 use App\Models\Pemesanan;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PemesananController extends Controller
@@ -13,5 +16,18 @@ class PemesananController extends Controller
         return view('admin.pemesanan.index', [
             'pemesanan' => Pemesanan::with('user', 'kavling')->latest()->get(),
         ]);
+    }
+
+    public function batalkan(Request $request, Pemesanan $pemesanan, BatalkanPemesanan $batalkan): RedirectResponse
+    {
+        $data = $request->validate([
+            'alasan' => ['required', 'string', 'max:255'],
+        ], [
+            'alasan.required' => 'Alasan pembatalan wajib diisi.',
+        ]);
+
+        $batalkan->handle($pemesanan, $request->user(), $data['alasan']);
+
+        return back()->with('status', 'Pesanan '.$pemesanan->kode.' dibatalkan.');
     }
 }

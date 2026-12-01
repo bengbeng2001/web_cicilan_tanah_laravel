@@ -12,6 +12,7 @@
     <a class="ui-link" href="{{ route('admin.verifikasi.index') }}">Verifikasi Pembayaran</a>
     <a class="ui-link" href="{{ route('admin.laporan.index') }}">Laporan</a>
     <a class="ui-link" href="{{ route('admin.log.index') }}">Log Aktivitas</a>
+    <a class="ui-link" href="{{ route('admin.pengguna.index') }}">Pengguna</a>
     <a class="ui-link" href="{{ route('admin.pengaturan.index') }}">Pengaturan</a>
 </div>
 

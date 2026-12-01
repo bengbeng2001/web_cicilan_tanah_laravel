@@ -56,6 +56,7 @@ class AuthTest extends TestCase
             'admin.pengaturan.index',
             'admin.laporan.index',
             'admin.log.index',
+            'admin.pengguna.index',
         ] as $route) {
             $this->actingAs($admin)->get(route($route))->assertOk();
         }

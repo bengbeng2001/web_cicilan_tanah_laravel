@@ -1,6 +1,6 @@
 # Sistem Pembayaran Cicilan Tanah
 
-Aplikasi Laravel Fase 1 dan 2 untuk penjualan tanah tunai/cicil: denah kavling, simulasi DP & tenor, pemesanan dengan harga terkunci, unggah dan verifikasi bukti bayar, denda keterlambatan, kwitansi PDF, dashboard dan laporan admin, log aktivitas, tautan WhatsApp, serta reset kata sandi lewat email.
+Aplikasi Laravel Fase 1–3 untuk penjualan tanah tunai/cicil: denah kavling, simulasi DP & tenor, pemesanan dengan harga terkunci, unggah dan verifikasi bukti bayar, denda keterlambatan, kwitansi PDF, dashboard dan laporan admin, log aktivitas, tautan WhatsApp, reset kata sandi, kelola pengguna, serta pembatalan pesanan manual dan otomatis.
 
 ## Kebutuhan
 
@@ -117,6 +117,12 @@ Daftar tunggakan di dashboard admin punya tautan `wa.me` berisi pesan tagihan ya
 
 Halaman **Masuk** menyediakan tautan "Lupa kata sandi?". Tautan reset dikirim lewat email sesuai konfigurasi `MAIL_*`. Secara default `.env.example` memakai `MAIL_MAILER=log`, jadi tautan hanya tercatat di `storage/logs/laravel.log`. Untuk pengiriman nyata, isi kredensial SMTP.
 
+Tanpa SMTP, admin tetap bisa mengganti kata sandi pembeli lewat menu **Pengguna** dan menyampaikan sandi baru secara langsung.
+
+## Pembatalan pesanan
+
+Menu **Pesanan** punya kolom **Batalkan**: admin mengisi alasan, pesanan berstatus `dibatalkan`, kavling kembali `tersedia`, dan aksi tercatat di log. Pesanan yang sudah punya pembayaran terverifikasi tidak dapat dibatalkan lewat menu ini karena belum ada alur refund; selesaikan refund secara manual lebih dulu.
+
 ## Pengujian dan formatting
 
 ```bash
@@ -124,10 +130,15 @@ php artisan test
 vendor/bin/pint
 ```
 
-Tes memakai SQLite `:memory:` dari `phpunit.xml`, jadi tidak mengubah database MySQL.
+Tes memakai SQLite `:memory:` dari `phpunit.xml`, jadi tidak mengubah database MySQL. Suite yang sama sudah dijalankan pada MySQL dengan database uji terpisah:
+
+```powershell
+$env:DB_CONNECTION='mysql'; $env:DB_DATABASE='web_cicilan_tanah_uji'
+php artisan test
+```
 
 ## Catatan
 
 - Bukti pembayaran disimpan di `storage/app/private/bukti`; izinkan penulisan direktori `storage/` dan `bootstrap/cache/`.
 - Rahasiakan `.env` dan ganti password akun demo sebelum dipakai di lingkungan publik.
-- Fase 3: pengujian dengan data nyata, perbaikan, dan serah terima. Belum termasuk: pembayaran sebagian, payment gateway, dan notifikasi otomatis selain tautan `wa.me` manual.
+- Fase 3 selesai: pengujian SQLite + MySQL, perbaikan pembayaran ganda, kelola pengguna, dan pembatalan manual. Tidak termasuk: pembayaran sebagian, payment gateway, SMTP, dan notifikasi otomatis selain tautan `wa.me` manual.

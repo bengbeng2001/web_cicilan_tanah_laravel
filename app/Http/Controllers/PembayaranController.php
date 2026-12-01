@@ -21,6 +21,11 @@ class PembayaranController extends Controller
     {
         Gate::authorize('view', $tagihan->pemesanan);
 
+        if (! $this->dapatDibayar($tagihan)) {
+            return redirect()->route('pemesanan.show', $tagihan->pemesanan_id)
+                ->with('status', 'Tagihan ini sudah tidak dapat dibayar.');
+        }
+
         if ($tagihan->pembayaran()->where('status', 'menunggu')->exists()) {
             return redirect()->route('pemesanan.show', $tagihan->pemesanan_id)
                 ->with('status', 'Bukti masih menunggu verifikasi.');
@@ -43,6 +48,11 @@ class PembayaranController extends Controller
             'bukti.mimes' => 'Bukti harus berupa file JPG, PNG, atau PDF.',
             'bukti.max' => 'Ukuran bukti maksimal 2 MB.',
         ]);
+
+        if (! $this->dapatDibayar($tagihan)) {
+            return redirect()->route('pemesanan.show', $tagihan->pemesanan_id)
+                ->with('status', 'Tagihan ini sudah tidak dapat dibayar.');
+        }
 
         if ($tagihan->pembayaran()->where('status', 'menunggu')->exists()) {
             return redirect()->route('pemesanan.show', $tagihan->pemesanan_id)
@@ -75,6 +85,12 @@ class PembayaranController extends Controller
             $pembayaran->bukti_path,
             'bukti-'.$pembayaran->id.'.'.pathinfo($pembayaran->bukti_path, PATHINFO_EXTENSION),
         );
+    }
+
+    private function dapatDibayar(Tagihan $tagihan): bool
+    {
+        return $tagihan->status !== 'lunas'
+            && ! in_array($tagihan->pemesanan->status, ['dibatalkan', 'lunas'], true);
     }
 
     private function hitungDenda(Tagihan $tagihan): int

@@ -8,6 +8,7 @@ use App\Models\LogAktivitas;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class KavlingController extends Controller
@@ -33,11 +34,15 @@ class KavlingController extends Controller
 
     public function edit(Kavling $kavling): View
     {
+        $this->pastikanDapatDiubah($kavling);
+
         return view('admin.kavlings.form', compact('kavling'));
     }
 
     public function update(Request $request, Kavling $kavling): RedirectResponse
     {
+        $this->pastikanDapatDiubah($kavling);
+
         $data = $this->validasi($request, $kavling);
 
         if ((int) $data['harga'] !== $kavling->harga) {
@@ -51,6 +56,16 @@ class KavlingController extends Controller
         $kavling->update($this->atribut($data));
 
         return redirect()->route('admin.kavlings.index')->with('status', 'Kavling diperbarui.');
+    }
+
+    // Kavling yang sudah dipesan/terjual tidak boleh diubah (harga terkunci di pesanan).
+    private function pastikanDapatDiubah(Kavling $kavling): void
+    {
+        if (in_array($kavling->status, ['dipesan', 'terjual'], true)) {
+            throw ValidationException::withMessages([
+                'status' => 'Kavling yang sudah dipesan atau terjual tidak dapat diubah.',
+            ]);
+        }
     }
 
     /**

@@ -22,7 +22,13 @@
                     <td class="ui-td"><x-rupiah :value="$kavling->harga" /></td>
                     <td class="ui-td capitalize">{{ $kavling->status }}</td>
                     <td class="ui-td">{{ $kavling->aktif ? 'Ya' : 'Tidak' }}</td>
-                    <td class="ui-td"><a class="ui-link" href="{{ route('admin.kavlings.edit', $kavling) }}">Ubah</a></td>
+                    <td class="ui-td">
+                        @if (in_array($kavling->status, ['dipesan', 'terjual'], true))
+                            <span class="text-xs text-muted">Terkunci</span>
+                        @else
+                            <a class="ui-link" href="{{ route('admin.kavlings.edit', $kavling) }}">Ubah</a>
+                        @endif
+                    </td>
                 </tr>
             @endforeach
         </tbody>

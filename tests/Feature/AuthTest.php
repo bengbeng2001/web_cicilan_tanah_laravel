@@ -22,6 +22,16 @@ class AuthTest extends TestCase
             ->assertSee('********');
     }
 
+    public function test_aset_memakai_https_di_belakang_proxy(): void
+    {
+        $response = $this->withHeader('X-Forwarded-Proto', 'https')
+            ->get(route('login'))
+            ->assertOk();
+
+        $this->assertStringContainsString('href="https://', $response->getContent());
+        $this->assertStringNotContainsString('href="http://', $response->getContent());
+    }
+
     public function test_halaman_aplikasi_memakai_navigasi_template(): void
     {
         $this->get(route('kavlings.index'))

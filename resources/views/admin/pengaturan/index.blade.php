@@ -3,7 +3,7 @@
 @section('title', 'Pengaturan')
 
 @section('content')
-<h1 class="ui-title">Pengaturan</h1>
+<h1 class="ui-title">Pengaturan Denda</h1>
 
 <form method="POST" action="{{ route('admin.pengaturan.update') }}" class="ui-card mt-6 grid max-w-2xl gap-4 p-6 sm:grid-cols-2">
     @csrf @method('PUT')

@@ -23,7 +23,7 @@
                 <a href="{{ route('admin.verifikasi.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.verifikasi.*')) ui-admin-nav-active @endif">Verifikasi</a>
                 <a href="{{ route('admin.laporan.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.laporan.*')) ui-admin-nav-active @endif">Laporan</a>
                 <a href="{{ route('admin.log.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.log.*')) ui-admin-nav-active @endif">Log Aktivitas</a>
-                <a href="{{ route('admin.pengaturan.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.pengaturan.*')) ui-admin-nav-active @endif">Pengaturan</a>
+                <a href="{{ route('admin.pengaturan.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.pengaturan.*')) ui-admin-nav-active @endif">Pengaturan Denda</a>
                 <a href="{{ route('admin.pengguna.index') }}" class="ui-admin-nav @if (request()->routeIs('admin.pengguna.*')) ui-admin-nav-active @endif">Pengguna</a>
 
                 <form method="POST" action="{{ route('logout') }}" class="mt-auto w-full">

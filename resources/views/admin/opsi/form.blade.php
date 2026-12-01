@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', $opsi->exists ? 'Ubah Opsi' : 'Tambah Opsi')
 

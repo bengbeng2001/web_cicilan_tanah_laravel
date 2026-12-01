@@ -59,6 +59,28 @@ class AuthTest extends TestCase
         }
     }
 
+    public function test_halaman_admin_memakai_layout_panel_admin(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Panel Admin')
+            ->assertSee('ui-admin-nav')
+            ->assertDontSee('Pesanan Saya');
+    }
+
+    public function test_halaman_pembeli_tidak_memakai_navigasi_admin(): void
+    {
+        $pembeli = User::factory()->create(['role' => 'pembeli']);
+
+        $this->actingAs($pembeli)->get(route('pemesanan.index'))
+            ->assertOk()
+            ->assertSee('Pesanan Saya')
+            ->assertDontSee('ui-admin-nav')
+            ->assertDontSee('Panel Admin');
+    }
+
     public function test_pendaftaran_tanpa_konfirmasi_kata_sandi_berhasil(): void
     {
         $this->post(route('register'), [

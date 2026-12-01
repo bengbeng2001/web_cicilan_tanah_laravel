@@ -14,8 +14,7 @@
             @auth
                 <a href="{{ route('pemesanan.index') }}" class="@if (request()->routeIs('pemesanan.*')) font-bold @endif">Pesanan Saya</a>
                 @if (auth()->user()->role === 'admin')
-                    <a href="{{ route('admin.dashboard') }}" class="@if (request()->routeIs('admin.dashboard')) font-bold @endif">Admin</a>
-                    <a href="{{ route('admin.verifikasi.index') }}" class="@if (request()->routeIs('admin.verifikasi.*')) font-bold @endif">Verifikasi</a>
+                    <a href="{{ route('admin.dashboard') }}">Panel Admin</a>
                 @endif
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
@@ -29,21 +28,7 @@
     </header>
 
     <main class="mx-auto w-full max-w-6xl px-6 py-10">
-        @if ($errors->any())
-            <div role="alert" class="ui-card mb-6 border-red-300 bg-red-50 p-4 text-sm text-red-800">
-                <ul class="list-inside list-disc space-y-1">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
-        @if (session('status'))
-            <div class="ui-card mb-6 border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-800">
-                {{ session('status') }}
-            </div>
-        @endif
+        <x-alerts />
 
         @yield('content')
     </main>

@@ -49,6 +49,11 @@ class KavlingController extends Controller
             ? $this->cicilan->simulasi($kavling->harga, $dpPersen, $tenorBulan)
             : null;
 
-        return view('kavlings.show', compact('kavling', 'opsi', 'dpPersen', 'tenorBulan', 'simulasi'));
+        // Preview tagihan sebelum konfirmasi, sama seperti jadwal yang dibuat CreatePemesanan.
+        $jadwal = $simulasi
+            ? $this->cicilan->jadwal(today(), $tenorBulan)
+            : [];
+
+        return view('kavlings.show', compact('kavling', 'opsi', 'dpPersen', 'tenorBulan', 'simulasi', 'jadwal'));
     }
 }
